@@ -1,0 +1,49 @@
+# ai.build — Build Apps & Websites with AI
+
+A step-by-step roadmap for building mobile and web apps with AI — from a raw idea to a shipped product.
+
+**The golden rule:** You decide, the AI executes. Never skip a document — each one is what makes the next step fast and accurate.
+
+![roadmap](https://img.shields.io/badge/steps-8-purple)
+![docs](https://img.shields.io/badge/documents-3-blue)
+
+## The Roadmap
+
+| # | Step | Phase | Deliverable |
+|---|------|-------|-------------|
+| 00 | Setup your environment | Start | Running AI agent |
+| 01 | Core idea | Start | Idea notes |
+| 02 | Develop the idea with AI | Planning | Refined concept |
+| 03 | Build the PRD | Planning | `PRD.md` |
+| 04 | Design: style, UI ideas & brand color | Design | `DESIGN.md` |
+| 05 | Architecture & tech stack | Architecture | `ARCHITECTURE.md` |
+| 06 | Blueprint: scaffold the template | Build | Running project |
+| 07 | Development (the loop) | Build | Shipped features |
+
+## Core Documents
+
+- **`PRD.md`** — what we're building. Overview, audience, user stories, priorities, metrics.
+- **`DESIGN.md`** — how it looks. Design system, palette, typography — and the one **brand color** applied everywhere.
+- **`ARCHITECTURE.md`** — how it's built. Tech stack (researched online), structure, database, auth, hosting.
+
+## Getting Started
+
+1. Read the full framework in [`AI-APP-FRAMEWORK.md`](AI-APP-FRAMEWORK.md).
+2. Clone or run the site locally:
+
+```bash
+npm install
+npm run dev
+```
+
+3. Follow the steps and track progress with the built-in checklist.
+
+## Stack
+
+- [Next.js 16](https://nextjs.org) (App Router, static export)
+- [Tailwind CSS v4](https://tailwindcss.com)
+- [lucide-react](https://lucide.dev) icons
+
+## License
+
+MIT
