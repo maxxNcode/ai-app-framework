@@ -21,7 +21,7 @@ const navLinks = [
 
 export default function Page() {
   return (
-    <main className="min-h-screen bg-paper text-ink">
+    <main className="min-h-screen text-ink">
       {/* Header */}
       <header className="border-b border-ink/10">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-5 py-5">
@@ -177,9 +177,9 @@ export default function Page() {
               <span className="text-muted">what we&apos;re building, Step 03</span>
               {"\n"}├── <span className="text-accent">DESIGN.md</span>{" "}
               <span className="text-muted">how it looks and the brand color, Step 04</span>
-              {"\n"}├── <span className="text-emerald-800">ARCHITECTURE.md</span>{" "}
+              {"\n"}├── <span className="text-emerald-400">ARCHITECTURE.md</span>{" "}
               <span className="text-muted">tech stack and structure, Step 05</span>
-              {"\n"}└── <span className="text-sky-800">[scaffolded project]</span>{" "}
+              {"\n"}└── <span className="text-sky-400">[scaffolded project]</span>{" "}
               <span className="text-muted">the blueprint, then features, Steps 06 and 07</span>
             </pre>
           </div>
@@ -225,7 +225,7 @@ export default function Page() {
                 states, spinners, empty states.
               </p>
               <div className="mt-4 flex items-center gap-2">
-                {["#c74f1f", "#2563eb", "#15803d", "#b45309", "#be185d"].map((c) => (
+                {["#f1713a", "#2563eb", "#15803d", "#b45309", "#be185d"].map((c) => (
                   <span
                     key={c}
                     title={c}

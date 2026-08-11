@@ -24,11 +24,11 @@ export interface Doc {
 export const GITHUB_URL = "https://github.com/maxxNcode/ai-app-framework";
 
 export const phaseChip: Record<Phase, string> = {
-  Start: "border-ink/15 bg-ink/5 text-ink/70",
-  Planning: "border-amber-700/25 bg-amber-700/10 text-amber-900",
-  Design: "border-accent/30 bg-accent/10 text-accent-deep",
-  Architecture: "border-emerald-800/25 bg-emerald-800/10 text-emerald-900",
-  Build: "border-rose-800/25 bg-rose-800/10 text-rose-900",
+  Start: "border-ink/20 bg-ink/5 text-ink/70",
+  Planning: "border-amber-400/30 bg-amber-400/10 text-amber-200",
+  Design: "border-accent/40 bg-accent/10 text-accent-deep",
+  Architecture: "border-emerald-400/30 bg-emerald-400/10 text-emerald-200",
+  Build: "border-rose-400/30 bg-rose-400/10 text-rose-200",
 };
 
 export const steps: RoadmapStep[] = [

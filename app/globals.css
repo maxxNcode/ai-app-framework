@@ -4,13 +4,13 @@
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
   --font-display: var(--font-fraunces);
-  --color-paper: #faf7f1;
-  --color-ink: #1c1b18;
-  --color-muted: #6f6a60;
-  --color-line: #e6e0d4;
-  --color-accent: #c74f1f;
-  --color-accent-deep: #9c3c11;
-  --color-soft: #f1ece1;
+  --color-paper: #16150f;
+  --color-ink: #ede7db;
+  --color-muted: #9b948a;
+  --color-line: #302c24;
+  --color-accent: #f1713a;
+  --color-accent-deep: #ffa26b;
+  --color-soft: #211e17;
 }
 
 html {
@@ -19,7 +19,10 @@ html {
 
 body {
   font-family: var(--font-sans);
-  background: var(--color-paper);
+  background-color: var(--color-paper);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E");
+  background-size: 140px 140px;
+  background-attachment: fixed;
   color: var(--color-ink);
 }
 
