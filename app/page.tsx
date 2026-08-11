@@ -1,5 +1,6 @@
-import { Sparkles, ArrowRight, Map, FolderGit2, Palette, ListChecks, Zap, FileText, FolderTree } from "lucide-react";
-import StepCard from "@/components/StepCard";
+import { ArrowUpRight, FileText, FolderTree, Palette } from "lucide-react";
+import StepSection from "@/components/StepSection";
+import StepNav from "@/components/StepNav";
 import Checklist from "@/components/Checklist";
 import { steps, documents, styleOptions, GITHUB_URL } from "@/lib/roadmap";
 
@@ -12,233 +13,229 @@ function Github({ className }: { className?: string }) {
 }
 
 const navLinks = [
-  { href: "#roadmap", label: "Steps" },
+  { href: "#process", label: "Process" },
   { href: "#documents", label: "Documents" },
   { href: "#design", label: "Design" },
   { href: "#checklist", label: "Checklist" },
 ];
 
-function SectionPill({ icon, label }: { icon: React.ReactNode; label: string }) {
-  return (
-    <h2 className="absolute -top-5 left-4 flex items-center gap-2 rounded-lg border border-[#1e293c] bg-slate-900 px-3 py-1 text-sm text-slate-400 sm:left-1/2 sm:-translate-x-1/2">
-      <span className="text-purple-400">{icon}</span>
-      {label}
-    </h2>
-  );
-}
-
 export default function Page() {
   return (
-    <main className="min-h-screen bg-linear-to-b from-slate-900 to-black text-slate-400">
+    <main className="min-h-screen bg-paper text-ink">
       {/* Header */}
-      <header className="sticky top-0 z-50 border-b border-slate-800 bg-slate-900/80 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6">
-          <a href="#" className="flex items-center gap-2.5">
-            <span className="flex size-8 items-center justify-center rounded-lg bg-linear-to-br from-purple-500 to-purple-700 text-white shadow-lg shadow-purple-500/20">
-              <Zap className="size-4" fill="currentColor" />
-            </span>
-            <span className="text-lg font-semibold text-white">
-              ai<span className="text-purple-400">build</span>
-            </span>
+      <header className="border-b border-ink/10">
+        <div className="mx-auto flex max-w-5xl items-center justify-between px-5 py-5">
+          <a href="#" className="font-display text-lg font-semibold">
+            ai<span className="text-accent">.build</span>
           </a>
-
-          <nav className="hidden items-center gap-6 md:flex">
+          <nav className="flex items-center gap-6">
             {navLinks.map((l) => (
               <a
                 key={l.href}
                 href={l.href}
-                className="text-sm text-slate-400 transition-colors hover:text-white"
+                className="hidden text-sm text-ink/60 transition-colors hover:text-ink sm:inline"
               >
                 {l.label}
               </a>
             ))}
+            <a
+              href={GITHUB_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-1.5 text-sm font-medium text-ink/70 transition-colors hover:text-accent"
+            >
+              <Github className="size-4" />
+              GitHub
+              <ArrowUpRight className="size-3.5" />
+            </a>
           </nav>
-
-          <a
-            href={GITHUB_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-900 px-4 py-2 text-sm text-slate-200 transition-colors hover:border-slate-500 hover:text-white sm:rounded-full"
-          >
-            <Github className="size-4" />
-            <span className="hidden sm:inline">Star on GitHub</span>
-            <span className="sm:hidden">GitHub</span>
-          </a>
         </div>
       </header>
 
       {/* Hero */}
-      <section className="relative border-b border-b-[#1e293c]">
-        <div className="mx-auto max-w-6xl px-4 py-16 text-left sm:px-6 sm:py-24 sm:text-center">
-          <span className="inline-flex items-center gap-2 rounded-full border border-purple-500/30 bg-purple-500/10 px-4 py-1.5 text-xs font-medium text-purple-300 sm:text-sm">
-            <Sparkles className="size-3.5" />
-            The AI App Build Framework
-          </span>
-
-          <h1 className="mt-6 bg-linear-to-b from-amber-50 to-purple-500 bg-clip-text text-4xl font-bold leading-tight text-transparent sm:text-6xl">
-            Build apps &amp; websites with AI
+      <section className="border-b border-ink/10">
+        <div className="mx-auto max-w-5xl px-5 py-16 sm:py-24">
+          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-muted">
+            A process, not a template
+          </p>
+          <h1 className="mt-6 max-w-2xl font-display text-5xl leading-[1.04] text-ink sm:text-6xl">
+            Build apps and websites{" "}
+            <span className="text-accent">with AI.</span>
           </h1>
-
-          <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-slate-400 sm:text-lg">
-            A step-by-step roadmap from a raw idea to a shipped product. Write it down,
-            hand it to the AI, and let it do the heavy lifting — while{" "}
-            <span className="text-white">you make every decision</span>.
+          <p className="mt-6 max-w-md text-lg leading-relaxed text-ink/70">
+            Eight steps from a raw idea to a shipped product. Write it down, hand it to the AI,
+            and let it do the heavy lifting while you make every call.
           </p>
 
-          <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-3">
             <a
-              href="#roadmap"
-              className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-linear-to-r from-purple-500 to-purple-700 px-6 py-3 text-sm font-semibold text-white transition-opacity hover:opacity-90 sm:w-auto sm:rounded-full sm:px-8"
+              href="#process"
+              className="bg-ink px-5 py-3 text-sm font-medium text-paper transition-colors hover:bg-accent"
             >
-              Start the roadmap
-              <ArrowRight className="size-4" />
+              Start at step one
+            </a>
+            <a
+              href="#process"
+              className="group flex items-baseline gap-2 text-sm text-ink/70 transition-colors hover:text-ink"
+            >
+              <span className="font-mono text-xs text-accent">00</span>
+              setup
+              <ArrowUpRight className="size-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </a>
             <a
               href="#checklist"
-              className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-slate-700 bg-slate-900 px-6 py-3 text-sm text-slate-200 transition-colors hover:border-slate-500 hover:text-white sm:w-auto sm:rounded-full"
+              className="text-sm text-ink/70 underline underline-offset-4 transition-colors hover:text-accent"
             >
               Open the checklist
             </a>
           </div>
 
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-sm">
-            {[
-              ["8", "steps"],
-              ["3", "core documents"],
-              ["1", "brand color"],
-              ["100%", "AI-driven"],
-            ].map(([n, l]) => (
-              <div key={l} className="flex items-baseline gap-2">
-                <span className="font-mono text-2xl font-semibold text-white sm:text-3xl">
-                  {n}
+          <div className="mt-16 grid grid-cols-1 gap-x-8 border-t border-ink/10 pt-7 sm:grid-cols-2 lg:grid-cols-4">
+            {steps.map((s) => (
+              <a
+                key={s.id}
+                href={`#${s.id}`}
+                className="group flex items-baseline gap-3 border-b border-ink/10 py-2.5 transition-colors"
+              >
+                <span className="font-mono text-xs text-accent">{s.number}</span>
+                <span className="text-sm text-ink/65 transition-colors group-hover:text-ink">
+                  {s.title}
                 </span>
-                <span className="text-xs uppercase tracking-wider text-slate-500">{l}</span>
-              </div>
+              </a>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Golden rule band */}
-      <section className="border-b border-b-[#1e293c] bg-slate-900/60">
-        <div className="mx-auto max-w-6xl px-4 py-6 text-center sm:px-6">
-          <p className="text-sm text-slate-400 sm:text-base">
-            <span className="font-semibold text-white">The golden rule:</span> you decide,
-            the AI executes.{" "}
-            <span className="text-purple-300">Never skip a document</span> — each one is what
-            makes the next step fast and accurate.
+      {/* Statement */}
+      <section className="border-b border-ink/10 bg-soft">
+        <div className="mx-auto max-w-5xl px-5 py-12">
+          <p className="max-w-2xl font-display text-2xl leading-snug text-ink">
+            You decide. The AI executes. Never skip a document. Each one is what makes the next
+            step fast and accurate.
           </p>
         </div>
       </section>
 
-      {/* Roadmap steps */}
-      <section id="roadmap" className="relative scroll-mt-20 border-b border-b-[#1e293c] py-12 sm:py-16">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <div className="relative border border-[#1e293c] rounded-lg pt-7 pb-6">
-            <SectionPill icon={<Map className="size-4" />} label="The Roadmap" />
-            <div className="mx-4 grid grid-cols-1 gap-3 sm:mx-6 sm:grid-cols-2 lg:grid-cols-3">
+      {/* Process */}
+      <section id="process" className="scroll-mt-20 border-b border-ink/10">
+        <div className="mx-auto max-w-5xl px-5 py-16">
+          <div className="mb-10 flex items-baseline justify-between gap-4">
+            <h2 className="font-display text-3xl">The process</h2>
+            <span className="hidden text-xs uppercase tracking-[0.2em] text-muted sm:block">
+              Eight steps, top to bottom
+            </span>
+          </div>
+
+          <div className="grid gap-12 lg:grid-cols-[200px_1fr]">
+            <StepNav />
+            <div className="min-w-0">
               {steps.map((step) => (
-                <StepCard key={step.id} step={step} />
+                <StepSection key={step.id} step={step} />
               ))}
             </div>
           </div>
         </div>
       </section>
 
-      {/* Core documents */}
-      <section id="documents" className="relative scroll-mt-20 border-b border-b-[#1e293c] py-12 sm:py-16">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <div className="relative border border-[#1e293c] rounded-lg pt-7 pb-6">
-            <SectionPill icon={<FolderGit2 className="size-4" />} label="Core Documents" />
-            <div className="mx-4 grid grid-cols-1 gap-3 sm:mx-6 sm:grid-cols-3">
-              {documents.map((d) => (
-                <div
-                  key={d.file}
-                  className={`rounded-lg border p-4 ${d.accent} bg-slate-900/70`}
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono text-sm font-semibold text-white">{d.file}</span>
-                    <span className="text-xs text-slate-500">{d.role}</span>
-                  </div>
-                  <p className="mt-1 text-sm font-medium">{d.label}</p>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-400">{d.description}</p>
-                </div>
-              ))}
-            </div>
+      {/* Documents */}
+      <section id="documents" className="scroll-mt-20 border-b border-ink/10">
+        <div className="mx-auto max-w-5xl px-5 py-16">
+          <h2 className="font-display text-3xl">The documents</h2>
+          <p className="mt-3 max-w-md text-ink/70">
+            Three files carry the whole build. Each one decides for the step after it.
+          </p>
 
-            {/* File tree */}
-            <div className="mx-4 mt-4 sm:mx-6">
-              <div className="rounded-lg border border-slate-800 bg-black/40 p-4 sm:p-5">
-                <p className="mb-3 flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-slate-500">
-                  <FolderTree className="size-3.5" />
-                  my-app / project structure
-                </p>
-                <pre className="overflow-x-auto font-mono text-xs leading-relaxed text-slate-300 sm:text-sm">
-                  <span className="text-slate-500">my-app/</span>
-                  {"\n"}├── <span className="text-amber-300">PRD.md</span>{" "}
-                  <span className="text-slate-600">← what we&apos;re building (Step 03)</span>
-                  {"\n"}├── <span className="text-purple-300">DESIGN.md</span>{" "}
-                  <span className="text-slate-600">← how it looks + brand color (Step 04)</span>
-                  {"\n"}├── <span className="text-emerald-300">ARCHITECTURE.md</span>{" "}
-                  <span className="text-slate-600">← tech stack + structure (Step 05)</span>
-                  {"\n"}└── <span className="text-sky-300">[scaffolded project]</span>{" "}
-                  <span className="text-slate-600">← the blueprint, then features (Steps 06-07)</span>
-                </pre>
+          <div className="mt-10 border-t border-ink/10">
+            {documents.map((d) => (
+              <div
+                key={d.file}
+                className="grid gap-2 border-b border-ink/10 py-6 sm:grid-cols-[200px_1fr]"
+              >
+                <div>
+                  <span className="font-mono text-sm font-semibold text-accent">{d.file}</span>
+                  <span className="ml-2 text-xs text-muted">{d.role}</span>
+                </div>
+                <div>
+                  <p className="text-sm font-medium text-ink">{d.label}</p>
+                  <p className="mt-1 max-w-prose text-sm leading-relaxed text-ink/65">
+                    {d.description}
+                  </p>
+                </div>
               </div>
-            </div>
+            ))}
+          </div>
+
+          <div className="mt-10 rounded-lg border border-ink/15 bg-soft p-5 sm:p-6">
+            <p className="mb-4 flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-muted">
+              <FolderTree className="size-3.5" />
+              my-app / project structure
+            </p>
+            <pre className="overflow-x-auto font-mono text-xs leading-relaxed text-ink/80 sm:text-sm">
+              <span className="text-muted">my-app/</span>
+              {"\n"}├── <span className="text-accent-deep">PRD.md</span>{" "}
+              <span className="text-muted">what we&apos;re building, Step 03</span>
+              {"\n"}├── <span className="text-accent">DESIGN.md</span>{" "}
+              <span className="text-muted">how it looks and the brand color, Step 04</span>
+              {"\n"}├── <span className="text-emerald-800">ARCHITECTURE.md</span>{" "}
+              <span className="text-muted">tech stack and structure, Step 05</span>
+              {"\n"}└── <span className="text-sky-800">[scaffolded project]</span>{" "}
+              <span className="text-muted">the blueprint, then features, Steps 06 and 07</span>
+            </pre>
           </div>
         </div>
       </section>
 
-      {/* Design system */}
-      <section id="design" className="relative scroll-mt-20 border-b border-b-[#1e293c] py-12 sm:py-16">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <div className="relative border border-[#1e293c] rounded-lg pt-7 pb-6">
-            <SectionPill icon={<Palette className="size-4" />} label="Design Direction" />
-            <div className="mx-4 grid grid-cols-1 gap-3 sm:mx-6 sm:grid-cols-2">
-              <div className="rounded-lg border border-slate-800 bg-slate-900 p-4">
-                <h3 className="text-sm font-semibold uppercase tracking-wider text-purple-300">
-                  Pick a style system
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-400">
-                  Choose one direction — or ask the AI to propose options and pick the best.
-                  A deliberate look is what separates a real product from AI slop.
-                </p>
-                <div className="mt-3 flex flex-wrap gap-2">
-                  {styleOptions.map((s) => (
-                    <span
-                      key={s}
-                      className="rounded-md border border-slate-700 bg-slate-800/80 px-2.5 py-1 text-xs text-slate-300"
-                    >
-                      {s}
-                    </span>
-                  ))}
-                </div>
-              </div>
-              <div className="rounded-lg border border-purple-500/30 bg-purple-500/5 p-4">
-                <h3 className="flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-purple-300">
-                  <Zap className="size-4" />
-                  The brand color is non-negotiable
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-300">
-                  Pick <span className="font-semibold text-white">one primary brand color</span>{" "}
-                  (+ light/dark variants), write it into DESIGN.md, and make the AI apply it
-                  <span className="font-semibold text-white"> everywhere</span> — buttons,
-                  headers, links, focus states, spinners, empty states.
-                </p>
-                <div className="mt-4 flex items-center gap-2">
-                  {["#a855f7", "#3b82f6", "#10b981", "#f59e0b", "#ec4899"].map((c) => (
-                    <span
-                      key={c}
-                      title={c}
-                      className="size-7 rounded-md border border-white/10"
-                      style={{ backgroundColor: c }}
-                    />
-                  ))}
-                  <span className="ml-2 font-mono text-xs text-slate-500">
-                    …or any color that&apos;s uniquely yours
+      {/* Design */}
+      <section id="design" className="scroll-mt-20 border-b border-ink/10">
+        <div className="mx-auto max-w-5xl px-5 py-16">
+          <h2 className="font-display text-3xl">Design direction</h2>
+          <p className="mt-3 max-w-md text-ink/70">
+            A deliberate look is what separates a real product from default output.
+          </p>
+
+          <div className="mt-10 grid gap-6 md:grid-cols-2">
+            <div className="border border-ink/15 bg-paper p-6">
+              <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-muted">
+                <Palette className="size-3.5" />
+                Pick a style system
+              </p>
+              <p className="mt-3 text-sm leading-relaxed text-ink/70">
+                Choose one direction, or ask the AI to propose options and pick the best.
+              </p>
+              <div className="mt-4 flex flex-wrap gap-2">
+                {styleOptions.map((s) => (
+                  <span
+                    key={s}
+                    className="rounded-full border border-ink/20 px-3 py-1 text-xs text-ink/70"
+                  >
+                    {s}
                   </span>
-                </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="border border-accent/40 bg-accent/5 p-6">
+              <p className="text-xs font-semibold uppercase tracking-wider text-accent-deep">
+                The brand color is non-negotiable
+              </p>
+              <p className="mt-3 text-sm leading-relaxed text-ink/75">
+                Pick one primary brand color, plus light and dark variants, write it into
+                DESIGN.md, and make the AI apply it everywhere: buttons, headers, links, focus
+                states, spinners, empty states.
+              </p>
+              <div className="mt-4 flex items-center gap-2">
+                {["#c74f1f", "#2563eb", "#15803d", "#b45309", "#be185d"].map((c) => (
+                  <span
+                    key={c}
+                    title={c}
+                    className="size-6 rounded-[4px] border border-ink/10"
+                    style={{ backgroundColor: c }}
+                  />
+                ))}
+                <span className="ml-2 font-mono text-xs text-muted">
+                  or any color that is uniquely yours
+                </span>
               </div>
             </div>
           </div>
@@ -246,58 +243,52 @@ export default function Page() {
       </section>
 
       {/* Checklist */}
-      <section id="checklist" className="relative scroll-mt-20 border-b border-b-[#1e293c] py-12 sm:py-16">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <div className="relative border border-[#1e293c] rounded-lg pt-7 pb-6">
-            <SectionPill icon={<ListChecks className="size-4" />} label="Checklist" />
-            <div className="mx-4 sm:mx-6">
-              <p className="mb-6 max-w-2xl text-sm text-slate-400">
-                Track your build. Progress is saved in your browser — click any item to mark
-                it done.
-              </p>
-              <Checklist />
-            </div>
+      <section id="checklist" className="scroll-mt-20 border-b border-ink/10">
+        <div className="mx-auto max-w-5xl px-5 py-16">
+          <h2 className="font-display text-3xl">Checklist</h2>
+          <p className="mt-3 max-w-md text-ink/70">
+            Track your build from end to end. Progress is saved in your browser.
+          </p>
+          <div className="mt-10 max-w-2xl">
+            <Checklist />
           </div>
         </div>
       </section>
 
       {/* Footer */}
-      <footer className="bg-gray-950 py-10 text-white">
-        <div className="mx-auto flex max-w-6xl flex-col justify-between gap-8 px-4 sm:px-6 lg:flex-row lg:items-center">
-          <div className="max-w-md">
-            <a href="#" className="flex items-center gap-2.5">
-              <span className="flex size-7 items-center justify-center rounded-lg bg-linear-to-br from-purple-500 to-purple-700">
-                <Zap className="size-3.5" fill="currentColor" />
-              </span>
-              <span className="font-semibold">
-                ai<span className="text-purple-400">build</span>
-              </span>
-            </a>
-            <p className="mt-3 text-sm leading-relaxed text-gray-400">
-              A framework for building apps &amp; websites with AI. You decide, the AI
-              executes — from raw idea to shipped product.
+      <footer className="py-14">
+        <div className="mx-auto flex max-w-5xl flex-col justify-between gap-10 px-5 sm:flex-row">
+          <div className="max-w-xs">
+            <p className="font-display text-xl">
+              ai<span className="text-accent">.build</span>
+            </p>
+            <p className="mt-3 text-sm leading-relaxed text-muted">
+              A process for building apps and websites with AI. You decide, the AI executes.
             </p>
           </div>
-          <div className="flex max-w-xs flex-col items-start gap-3 text-sm text-gray-400 lg:items-end">
+          <div className="flex flex-col items-start gap-2.5 text-sm sm:items-end">
             <a
               href={GITHUB_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 text-gray-300 transition-colors hover:text-white"
+              className="flex items-center gap-1.5 text-ink/70 transition-colors hover:text-accent"
             >
               <Github className="size-4" />
               maxxNcode/ai-app-framework
+              <ArrowUpRight className="size-3.5" />
             </a>
             <a
               href={`${GITHUB_URL}/blob/main/AI-APP-FRAMEWORK.md`}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 text-gray-400 transition-colors hover:text-white"
+              className="flex items-center gap-1.5 text-ink/70 transition-colors hover:text-accent"
             >
               <FileText className="size-4" />
-              Read the full framework (Markdown)
+              The framework in Markdown
             </a>
-            <p className="text-xs text-gray-600">© 2026 · Built with the AI App Framework</p>
+            <p className="mt-2 text-xs text-muted">
+              © 2026 · Built with the process it describes
+            </p>
           </div>
         </div>
       </footer>

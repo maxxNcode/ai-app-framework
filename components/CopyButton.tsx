@@ -24,10 +24,10 @@ export default function CopyButton({ text }: { text: string }) {
   return (
     <button
       onClick={copy}
-      className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-purple-500/40 bg-purple-500/10 px-3 py-1.5 text-xs font-medium text-purple-300 transition-colors hover:bg-purple-500/25 hover:text-white"
+      className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-ink/20 bg-paper px-3 py-1.5 text-xs font-medium text-ink/70 transition-colors hover:border-ink hover:text-ink"
     >
       {copied ? <Check className="size-3.5" /> : <Copy className="size-3.5" />}
-      {copied ? "Copied!" : "Copy prompt"}
+      {copied ? "Copied" : "Copy prompt"}
     </button>
   );
 }

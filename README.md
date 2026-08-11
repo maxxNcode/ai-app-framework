@@ -1,13 +1,13 @@
-# ai.build — Build Apps & Websites with AI
+# ai.build (AI App Framework)
 
-A step-by-step roadmap for building mobile and web apps with AI — from a raw idea to a shipped product.
+A process for building mobile and web apps with AI: from a raw idea to a shipped product.
 
-**The golden rule:** You decide, the AI executes. Never skip a document — each one is what makes the next step fast and accurate.
+**The golden rule:** You decide, the AI executes. Never skip a document. Each one is what makes the next step fast and accurate.
 
-![roadmap](https://img.shields.io/badge/steps-8-purple)
+![steps](https://img.shields.io/badge/steps-8-rust)
 ![docs](https://img.shields.io/badge/documents-3-blue)
 
-## The Roadmap
+## The Process
 
 | # | Step | Phase | Deliverable |
 |---|------|-------|-------------|
@@ -20,16 +20,16 @@ A step-by-step roadmap for building mobile and web apps with AI — from a raw i
 | 06 | Blueprint: scaffold the template | Build | Running project |
 | 07 | Development (the loop) | Build | Shipped features |
 
-## Core Documents
+## The Documents
 
-- **`PRD.md`** — what we're building. Overview, audience, user stories, priorities, metrics.
-- **`DESIGN.md`** — how it looks. Design system, palette, typography — and the one **brand color** applied everywhere.
-- **`ARCHITECTURE.md`** — how it's built. Tech stack (researched online), structure, database, auth, hosting.
+- **`PRD.md`**: what we're building. Overview, audience, user stories, priorities, metrics.
+- **`DESIGN.md`**: how it looks. Design system, palette, typography, and the one **brand color** applied everywhere.
+- **`ARCHITECTURE.md`**: how it's built. Tech stack (researched online), structure, database, auth, hosting.
 
 ## Getting Started
 
-1. Read the full framework in [`AI-APP-FRAMEWORK.md`](AI-APP-FRAMEWORK.md).
-2. Clone or run the site locally:
+1. Read the full process in [`AI-APP-FRAMEWORK.md`](AI-APP-FRAMEWORK.md).
+2. Run the site locally:
 
 ```bash
 npm install
@@ -42,6 +42,7 @@ npm run dev
 
 - [Next.js 16](https://nextjs.org) (App Router, static export)
 - [Tailwind CSS v4](https://tailwindcss.com)
+- [Fraunces](https://fonts.google.com/specimen/Fraunces) + Geist
 - [lucide-react](https://lucide.dev) icons
 
 ## License

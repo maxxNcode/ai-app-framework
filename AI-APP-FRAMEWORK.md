@@ -1,12 +1,12 @@
 # AI App/Website Build Framework
 
-A step-by-step guide for building mobile apps and web apps using AI — from a raw idea to a working, shippable product.
+A step-by-step guide for building mobile apps and web apps using AI: from a raw idea to a working, shippable product.
 
 The golden rule: **let the AI do the heavy lifting, but YOU stay in control of the decisions.** Every step produces a document that the next step builds on. By the time you reach development, the AI already knows exactly what to build.
 
 ---
 
-## Step 0 — Setup Your Environment
+## Step 0: Setup Your Environment
 
 Before any of this works, you need a place where AI can **read AND write files**. A chat-only AI can't build a project.
 
@@ -19,24 +19,24 @@ Before any of this works, you need a place where AI can **read AND write files**
 
 ---
 
-## Step 1 — Core Idea
+## Step 1: Core Idea
 
-Get the idea out of your head and onto paper. This is the seed — keep it short and rough.
+Get the idea out of your head and onto paper. This is the seed. Keep it short and rough.
 
 Write this down (anywhere: a note, a doc, a scratch file):
 
 - **What is it?** One sentence.
 - **Who is it for?** One sentence.
-- **What does it do?** A rough list of core features (3–10 bullets, no need to be perfect).
+- **What does it do?** A rough list of core features (3 to 10 bullets, no need to be perfect).
 
 **Example:**
 > A habit tracker for night-shift workers. Core features: log daily routines, visual weekly streak calendar, reminders that adapt to sleep schedule.
 
-> 💡 Don't polish this yet. Rough is fine — Step 2 will sharpen it.
+> 💡 Don't polish this yet. Rough is fine. Step 2 will sharpen it.
 
 ---
 
-## Step 2 — Feed It To The AI & Develop The Idea
+## Step 2: Feed It To The AI & Develop The Idea
 
 Now hand your core idea to the AI. This is where the idea grows into something solid.
 
@@ -47,7 +47,7 @@ Here's my core idea:
 <paste your Step 1 notes>
 
 Develop this into a complete product idea. Ask me questions one at a time
-to sharpen it — target users, key features, must-haves vs. nice-to-haves,
+to sharpen it: target users, key features, must-haves vs. nice-to-haves,
 platform (mobile / web / both), and what makes it different from similar apps.
 ```
 
@@ -64,7 +64,7 @@ platform (mobile / web / both), and what makes it different from similar apps.
 
 ---
 
-## Step 3 — Build The PRD
+## Step 3: Build The PRD
 
 Once the idea is solid, instruct the AI to write the **PRD (Product Requirements Document)**.
 
@@ -85,7 +85,7 @@ and success metrics.
 
 ---
 
-## Step 4 — Design: Style, UI Ideas & Brand Color
+## Step 4: Design: Style, UI Ideas & Brand Color
 
 **IMPORTANT:** A unique, cohesive look is what separates a real product from an AI-sludge default. Choose deliberately.
 
@@ -95,16 +95,16 @@ Have the AI generate style directions for you. Options:
 
 - **Ask the AI for design directions** with a prompt like:
   ```
-  Based on PRD.md, propose 3–4 distinct visual style directions for this product.
+  Based on PRD.md, propose 3 to 4 distinct visual style directions for this product.
   For each: describe the aesthetic, color direction, typography, layout feel,
   and give a real-world reference app or design system that matches.
   ```
-- **Use a design system / style reference** — pick one you know and like:
-  - **shadcn/ui** — modern, minimal, very popular for React/Next.js
-  - **Material UI / Material 3** — Google-style, great for Android & web
-  - **STITCH** — lightweight, modern, design-token based
-  - **Tailwind UI**, **Radix**, **Chakra**, **Ant Design** — other options
-- **Look at real apps / templates online** — find a sample UI style you like and reference it.
+- **Use a design system / style reference**, pick one you know and like:
+  - **shadcn/ui**: modern, minimal, very popular for React/Next.js
+  - **Material UI / Material 3**: Google-style, great for Android & web
+  - **STITCH**: lightweight, modern, design-token based
+  - **Tailwind UI**, **Radix**, **Chakra**, **Ant Design**: other options
+- **Look at real apps / templates online**: find a sample UI style you like and reference it.
 
 ### 4b. Lock in the design
 
@@ -116,19 +116,19 @@ Create DESIGN.md based on PRD.md. Choose the style direction we agreed on:
 <paste chosen style + reference>
 
 Include: design system, component library, color palette, typography scale,
-spacing/layout rules, dark mode, and — most importantly — a brand color.
+spacing/layout rules, dark mode, and, most importantly, a brand color.
 ```
 
 **Brand color is non-negotiable.** Pick it deliberately:
-- Choose 1 primary brand color (+ 1–2 supporting neutrals).
+- Choose 1 primary brand color (plus 1 to 2 supporting neutrals).
 - Define light/dark variants.
-- State it in the design doc so the AI uses it *everywhere* — buttons, headers, links, focus states, loading spinners.
+- State it in the design doc so the AI uses it *everywhere*: buttons, headers, links, focus states, loading spinners.
 
 **Deliverable:** `DESIGN.md`
 
 ---
 
-## Step 5 — Architecture & Tech Stack
+## Step 5: Architecture & Tech Stack
 
 Now decide **how** to build it. Ask the AI to research and recommend.
 
@@ -138,7 +138,7 @@ Now that we have PRD.md and DESIGN.md, recommend the best tech stack for this
 product. RESEARCH ONLINE for the current best options, then write ARCHITECTURE.md.
 
 Cover:
-- Frontend framework (React / Next.js / Flutter / etc.) — justify with the platform choice
+- Frontend framework (React / Next.js / Flutter / etc.), justify with the platform choice
 - Backend if needed (Next.js API routes / Node / Python / Supabase / Firebase)
 - Database and auth
 - Hosting/deployment
@@ -147,13 +147,13 @@ Cover:
 - Why this stack over alternatives
 ```
 
-> 🔍 The `RESEARCH ONLINE` part is important — tech changes fast. Always have the AI verify against current best practices instead of guessing from memory.
+> 🔍 The `RESEARCH ONLINE` part is important: tech changes fast. Always have the AI verify against current best practices instead of guessing from memory.
 
 **Deliverable:** `ARCHITECTURE.md`
 
 ---
 
-## Step 6 — Blueprint: Scaffold The Template Project
+## Step 6: Blueprint: Scaffold The Template Project
 
 Time to generate the actual starting codebase. Tell the AI to scaffold the project.
 
@@ -165,7 +165,7 @@ Using ARCHITECTURE.md, scaffold the starting project template for me.
 - Set up folder structure, config files, and the design tokens from DESIGN.md
 - Wire up routing, the chosen component library, and a basic layout
 - Apply the brand color and base styles from DESIGN.md
-- Do NOT build features yet — just the foundation
+- Do NOT build features yet, just the foundation
 - Then explain how to run it and what's included
 ```
 
@@ -179,9 +179,9 @@ Using ARCHITECTURE.md, scaffold the starting project template for me.
 
 ---
 
-## Step 7 — Development (The Loop)
+## Step 7: Development (The Loop)
 
-The project base is live. Now build features one at a time — always starting from the docs.
+The project base is live. Now build features one at a time, always starting from the docs.
 
 **Per-feature workflow:**
 1. Pick the next feature from `PRD.md` (highest priority first).
@@ -204,7 +204,7 @@ The project base is live. Now build features one at a time — always starting f
 
 ## The Complete File Map
 
-Your project folder ends up looking like this — every doc feeds the next:
+Your project folder ends up looking like this: every doc feeds the next.
 
 ```
 my-app/
@@ -223,11 +223,11 @@ my-app/
 ## Quick Reference Checklist
 
 - [ ] **Step 1** Core idea written down (what / who / features)
-- [ ] **Step 2** Idea developed with AI through Q&A — you made all the decisions
-- [ ] **Step 3** `PRD.md` created — product scope locked
+- [ ] **Step 2** Idea developed with AI through Q&A; you made all the decisions
+- [ ] **Step 3** `PRD.md` created, product scope locked
 - [ ] **Step 4** Style direction chosen + `DESIGN.md` with **brand color** decided
 - [ ] **Step 5** `ARCHITECTURE.md` with tech stack (AI researched online)
 - [ ] **Step 6** Project scaffolded and **running**
 - [ ] **Step 7** Building features one at a time, referencing the docs
 
-> **The core discipline:** You decide, the AI executes. Never skip a doc — each one is what makes the next step fast and accurate.
+> **The core discipline:** You decide, the AI executes. Never skip a doc. Each one is what makes the next step fast and accurate.
