@@ -1,4 +1,5 @@
 import { ArrowUpRight, Download, FileText, FolderTree, Palette } from "lucide-react";
+import Hero from "@/components/Hero";
 import StepSection from "@/components/StepSection";
 import StepNav from "@/components/StepNav";
 import Checklist from "@/components/Checklist";
@@ -54,41 +55,17 @@ export default function Page() {
       </header>
 
       {/* Hero */}
-      <section className="border-b border-ink/10">
-        <div className="mx-auto max-w-5xl px-5 py-16 sm:py-24">
-          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-muted">
-            A process, not a template
-          </p>
-          <h1 className="mt-6 max-w-2xl font-display text-5xl leading-[1.04] text-ink sm:text-6xl">
-            Build apps and websites{" "}
-            <span className="text-accent">with AI.</span>
-          </h1>
-          <p className="mt-6 max-w-md text-lg leading-relaxed text-ink/70">
-            Eight steps from a raw idea to a shipped product. Write it down, hand it to the AI,
-            and let it do the heavy lifting while you make every call.
-          </p>
+      <Hero />
 
-          <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-3">
-            <a
-              href="#process"
-              className="bg-ink px-5 py-3 text-sm font-medium text-paper transition-colors hover:bg-accent"
-            >
-              Start at step one
-            </a>
-            <a
-              href="#checklist"
-              className="text-sm text-ink/70 underline underline-offset-4 transition-colors hover:text-accent"
-            >
-              Open the checklist
-            </a>
-          </div>
-
-          <ol className="mt-16 divide-y divide-line border-y border-line">
+      {/* Step index */}
+      <section className="border-b border-ink/10 bg-paper">
+        <div className="mx-auto max-w-5xl px-5 py-6">
+          <ol className="divide-y divide-line border-y border-line">
             {steps.map((s) => (
               <li key={s.id}>
                 <a
                   href={`#${s.id}`}
-                  className="group flex items-center gap-5 py-3.5"
+                  className="group flex items-center gap-5 py-3"
                 >
                   <span className="w-10 shrink-0 font-mono text-sm tabular-nums text-accent">
                     {s.number}
