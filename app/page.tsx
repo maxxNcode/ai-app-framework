@@ -1,4 +1,4 @@
-import { ArrowUpRight, FileText, FolderTree, Palette } from "lucide-react";
+import { ArrowUpRight, Download, FileText, FolderTree, Palette } from "lucide-react";
 import StepSection from "@/components/StepSection";
 import StepNav from "@/components/StepNav";
 import Checklist from "@/components/Checklist";
@@ -17,6 +17,7 @@ const navLinks = [
   { href: "#documents", label: "Documents" },
   { href: "#design", label: "Design" },
   { href: "#checklist", label: "Checklist" },
+  { href: "#skill", label: "Skill" },
 ];
 
 export default function Page() {
@@ -250,6 +251,92 @@ export default function Page() {
           </p>
           <div className="mt-10 max-w-2xl">
             <Checklist />
+          </div>
+        </div>
+      </section>
+
+      {/* Skill */}
+      <section id="skill" className="scroll-mt-20 border-b border-ink/10">
+        <div className="mx-auto max-w-5xl px-5 py-16">
+          <h2 className="font-display text-3xl">The skill</h2>
+          <p className="mt-3 max-w-md text-ink/70">
+            The same process, packaged for your AI agent. Drop it into your skills folder and
+            the agent follows the whole workflow on its own.
+          </p>
+
+          <div className="mt-10 grid gap-6 lg:grid-cols-[1fr_240px]">
+            <div className="rounded-lg border border-ink/15 bg-soft p-6">
+              <p className="text-sm font-semibold text-ink">What is inside aibuild.skill</p>
+              <ul className="mt-4 space-y-3">
+                {[
+                  "Eight-step workflow with a progress checklist the agent tracks",
+                  "Copy-paste prompts for every step, from idea to feature build",
+                  "Document requirements for PRD.md, DESIGN.md, and ARCHITECTURE.md",
+                  "Design guardrails so the result is not generic AI output",
+                  "A kickoff script that scaffolds the three documents for you",
+                ].map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-start gap-2.5 text-sm leading-relaxed text-ink/75"
+                  >
+                    <span className="mt-1.5 size-1.5 shrink-0 rounded-[2px] bg-accent" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="mt-6 border-t border-ink/10 pt-5">
+                <p className="text-xs font-semibold uppercase tracking-wider text-muted">
+                  How to install
+                </p>
+                <ol className="mt-3 space-y-1.5 text-sm leading-relaxed text-ink/70">
+                  <li>
+                    <span className="font-mono text-xs text-accent">1.</span>{" "}
+                    Download and unzip aibuild.skill into{" "}
+                    <span className="font-mono text-xs text-ink/80">.claude/skills</span> or{" "}
+                    <span className="font-mono text-xs text-ink/80">.opencode/skills</span>.
+                  </li>
+                  <li>
+                    <span className="font-mono text-xs text-accent">2.</span>{" "}
+                    On claude.ai, upload the .skill file in Settings, Features.
+                  </li>
+                  <li>
+                    <span className="font-mono text-xs text-accent">3.</span>{" "}
+                    Ask your agent to build an app. It runs the process and asks you before
+                    any big decision.
+                  </li>
+                </ol>
+              </div>
+            </div>
+
+            <div className="flex flex-col items-stretch justify-between gap-6 rounded-lg border border-accent/40 bg-accent/5 p-6">
+              <div>
+                <p className="font-mono text-xs uppercase tracking-wider text-accent-deep">
+                  aibuild.skill
+                </p>
+                <p className="mt-2 text-sm leading-relaxed text-ink/75">
+                  One file, six kilobytes. Works with Claude Code, opencode, and other
+                  skills-capable agents.
+                </p>
+              </div>
+              <a
+                href="/aibuild.skill"
+                download="aibuild.skill"
+                className="flex items-center justify-center gap-2 bg-ink px-5 py-3 text-sm font-medium text-paper transition-colors hover:bg-accent"
+              >
+                <Download className="size-4" />
+                Download aibuild.skill
+              </a>
+              <a
+                href={`${GITHUB_URL}/tree/main/skill/aibuild`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center gap-1.5 text-sm text-ink/70 transition-colors hover:text-accent"
+              >
+                View the source
+                <ArrowUpRight className="size-3.5" />
+              </a>
+            </div>
           </div>
         </div>
       </section>

@@ -38,6 +38,20 @@ npm run dev
 
 3. Follow the steps and track progress with the built-in checklist.
 
+## The Skill
+
+The same process is packaged as an installable agent skill at `skill/aibuild` with a ready-made download at [`public/aibuild.skill`](public/aibuild.skill).
+
+What it includes:
+
+- An eight-step workflow with a progress checklist the agent tracks
+- Copy-paste prompts for every step in `skill/aibuild/references/prompts.md`
+- Document requirements in `skill/aibuild/references/documents.md`
+- Design guardrails in `skill/aibuild/references/anti-slop.md`
+- A kickoff script that scaffolds PRD.md, DESIGN.md, and ARCHITECTURE.md (`python scripts/kickoff.py`)
+
+Install by unzipping `aibuild.skill` into `.claude/skills`, `.opencode/skills`, or upload it to claude.ai under Settings, Features.
+
 ## Stack
 
 - [Next.js 16](https://nextjs.org) (App Router, static export)
