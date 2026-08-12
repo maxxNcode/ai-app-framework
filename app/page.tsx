@@ -75,14 +75,6 @@ export default function Page() {
               Start at step one
             </a>
             <a
-              href="#process"
-              className="group flex items-baseline gap-2 text-sm text-ink/70 transition-colors hover:text-ink"
-            >
-              <span className="font-mono text-xs text-accent">00</span>
-              setup
-              <ArrowUpRight className="size-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </a>
-            <a
               href="#checklist"
               className="text-sm text-ink/70 underline underline-offset-4 transition-colors hover:text-accent"
             >
@@ -90,20 +82,27 @@ export default function Page() {
             </a>
           </div>
 
-          <div className="mt-16 grid grid-cols-1 gap-x-8 border-t border-ink/10 pt-7 sm:grid-cols-2 lg:grid-cols-4">
+          <ol className="mt-16 divide-y divide-line border-y border-line">
             {steps.map((s) => (
-              <a
-                key={s.id}
-                href={`#${s.id}`}
-                className="group flex items-baseline gap-3 border-b border-ink/10 py-2.5 transition-colors"
-              >
-                <span className="font-mono text-xs text-accent">{s.number}</span>
-                <span className="text-sm text-ink/65 transition-colors group-hover:text-ink">
-                  {s.title}
-                </span>
-              </a>
+              <li key={s.id}>
+                <a
+                  href={`#${s.id}`}
+                  className="group flex items-center gap-5 py-3.5"
+                >
+                  <span className="w-10 shrink-0 font-mono text-sm tabular-nums text-accent">
+                    {s.number}
+                  </span>
+                  <span className="flex-1 text-[15px] text-ink/75 transition-colors group-hover:text-ink">
+                    {s.title}
+                  </span>
+                  <span className="hidden font-mono text-xs uppercase tracking-wider text-muted sm:block">
+                    {s.phase}
+                  </span>
+                  <ArrowUpRight className="size-4 shrink-0 text-muted opacity-0 transition-opacity group-hover:opacity-100" />
+                </a>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
 

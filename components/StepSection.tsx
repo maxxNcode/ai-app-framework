@@ -5,23 +5,19 @@ import CopyButton from "./CopyButton";
 
 export default function StepSection({ step }: { step: RoadmapStep }) {
   return (
-    <section id={step.id} className="scroll-mt-24 border-t border-ink/10 py-10 first:border-t-0">
-      <div className="grid gap-6 sm:grid-cols-[120px_1fr]">
-        <div>
-          <span className="font-display text-4xl leading-none text-ink/25">
-            {step.number}
-          </span>
-          <span
-            className={`mt-3 inline-block rounded-full border px-2.5 py-0.5 text-[11px] font-medium uppercase tracking-wide ${phaseChip[step.phase]}`}
-          >
-            {step.phase}
-          </span>
-        </div>
+    <section id={step.id} className="scroll-mt-24 border-t border-line py-12 first:border-t-0">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+        <span className="font-mono text-sm tabular-nums text-accent">{step.number}</span>
+        <span
+          className={`rounded-full border px-2.5 py-0.5 text-[11px] font-medium uppercase tracking-wide ${phaseChip[step.phase]}`}
+        >
+          {step.phase}
+        </span>
+        <span className="text-sm text-muted">{step.tagline}</span>
+      </div>
 
-        <div className="min-w-0">
-          <h3 className="font-display text-2xl text-ink">{step.title}</h3>
-          <p className="mt-1 text-sm text-muted">{step.tagline}</p>
-          <p className="mt-3 max-w-prose leading-relaxed text-ink/75">{step.summary}</p>
+      <h3 className="mt-3 font-display text-3xl text-ink">{step.title}</h3>
+      <p className="mt-3 max-w-prose leading-relaxed text-ink/75">{step.summary}</p>
 
           <div className="mt-5 grid gap-6 md:grid-cols-2">
             <div>
@@ -75,8 +71,6 @@ export default function StepSection({ step }: { step: RoadmapStep }) {
               </pre>
             </div>
           )}
-        </div>
-      </div>
     </section>
   );
 }
