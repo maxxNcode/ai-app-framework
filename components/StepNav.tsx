@@ -29,7 +29,7 @@ export default function StepNav() {
     <nav aria-label="Process steps" className="hidden lg:block">
       <div className="sticky top-6">
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted">
-          The process
+          On this page
         </p>
         <ol className="mt-4">
           {steps.map((s) => {

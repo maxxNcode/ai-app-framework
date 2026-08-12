@@ -122,7 +122,7 @@ export default function Page() {
           <div className="mb-10 flex items-baseline justify-between gap-4">
             <h2 className="font-display text-3xl">The process</h2>
             <span className="hidden text-xs uppercase tracking-[0.2em] text-muted sm:block">
-              Eight steps, top to bottom
+              Start to finish
             </span>
           </div>
 
